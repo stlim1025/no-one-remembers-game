@@ -18,7 +18,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@400;500;700;900&family=Nanum+Pen+Script&display=swap" rel="stylesheet">
-<link rel="preload" href="game.bin?v=87ee9bf5" as="fetch" crossorigin>
+<link rel="preload" href="game.bin?v=d4d41192" as="fetch" crossorigin>
 <style>html,body{margin:0;height:100%;background:#060708}#ld{position:fixed;inset:0;display:grid;place-items:center;color:#8f8a80;font:16px/1.6 "Gothic A1","Apple SD Gothic Neo","Malgun Gothic",sans-serif;text-align:center}#ld[hidden]{display:none}</style>
 </head>
 <body>
@@ -27,7 +27,7 @@
 (async()=>{
 const n=document.getElementById('ld'),w=setTimeout(()=>{n.hidden=false},600);
 try{
-const r=await fetch('game.bin?v=87ee9bf5');if(!r.ok)throw r.status;
+const r=await fetch('game.bin?v=d4d41192');if(!r.ok)throw r.status;
 const u=new Uint32Array(await r.arrayBuffer()),z=u.length;
 let a=u[0]^2653013431,b=u[1]^1300492394,c=u[2]^3246084841,d=u[3]^799411508;
 for(let i=5;i<z;i++){const t=a+b+d|0;d=d+1|0;a=b^b>>>9;b=c+(c<<3)|0;c=(c<<21|c>>>11)+t|0;u[i]^=t}
