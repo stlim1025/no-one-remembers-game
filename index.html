@@ -18,7 +18,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@400;500;700;900&family=Nanum+Pen+Script&display=swap" rel="stylesheet">
-<link rel="preload" href="game.bin?v=d4d41192" as="fetch" crossorigin>
+<link rel="preload" href="game.bin?v=6b2b863b" as="fetch" crossorigin>
 <style>html,body{margin:0;height:100%;background:#060708}#ld{position:fixed;inset:0;display:grid;place-items:center;color:#8f8a80;font:16px/1.6 "Gothic A1","Apple SD Gothic Neo","Malgun Gothic",sans-serif;text-align:center}#ld[hidden]{display:none}</style>
 </head>
 <body>
@@ -27,7 +27,7 @@
 (async()=>{
 const n=document.getElementById('ld'),w=setTimeout(()=>{n.hidden=false},600);
 try{
-const r=await fetch('game.bin?v=d4d41192');if(!r.ok)throw r.status;
+const r=await fetch('game.bin?v=6b2b863b');if(!r.ok)throw r.status;
 const u=new Uint32Array(await r.arrayBuffer()),z=u.length;
 let a=u[0]^2653013431,b=u[1]^1300492394,c=u[2]^3246084841,d=u[3]^799411508;
 for(let i=5;i<z;i++){const t=a+b+d|0;d=d+1|0;a=b^b>>>9;b=c+(c<<3)|0;c=(c<<21|c>>>11)+t|0;u[i]^=t}
@@ -36,6 +36,20 @@ clearTimeout(w);
 const e=document.createElement('style');e.textContent=p[0];document.head.appendChild(e);
 document.body.innerHTML=p[1];
 new Function(p[2])();
+const V=u[0],B=document.body;let last=0,shut=0;
+const show=g=>{
+if(document.getElementById('nv'))return;
+const e=document.createElement('div');e.id='nv';e.setAttribute('role','status');
+e.innerHTML='<p>새 버전이 올라왔습니다. <span>하던 곳부터 이어서 할 수 있습니다.</span></p><button class="go">새로고침</button><button class="no" aria-label="안내 닫기"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>';
+e.onkeydown=x=>x.stopPropagation();
+e.onclick=x=>{x.stopPropagation();if(x.target.closest('.go'))location.reload();else if(x.target.closest('.no')){shut=g;e.remove();B.classList.remove('nv');dispatchEvent(new Event('resize'))}};
+B.appendChild(e);B.classList.add('nv');dispatchEvent(new Event('resize'));
+};
+const look=async()=>{
+if(document.hidden||Date.now()-last<6e4)return;last=Date.now();
+try{const r=await fetch(location.href.split('#')[0],{cache:'no-cache'}),m=/game\.bin\?v=([0-9a-f]{8})/.exec(r.ok?await r.text():''),g=m?parseInt(m[1],16):0;if(g>V&&g>shut)show(g)}catch(e){}
+};
+look();setInterval(look,3e5);document.addEventListener('visibilitychange',look);addEventListener('pageshow',look);
 }catch(e){clearTimeout(w);n.textContent='게임을 불러오지 못했습니다. 화면을 누르면 다시 불러옵니다.';n.hidden=false;if(!n.isConnected)document.body.appendChild(n);n.onclick=()=>location.reload()}
 })();
 </script>
