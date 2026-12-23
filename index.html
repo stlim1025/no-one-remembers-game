@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>아무도 그날을 기억하지 않는다</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@400;500;700;900&family=Nanum+Pen+Script&display=swap" rel="stylesheet">
+<link rel="preload" href="game.bin?v=1f1f3dee" as="fetch" crossorigin>
+<style>html,body{margin:0;height:100%;background:#060708}#ld{position:fixed;inset:0;display:grid;place-items:center;color:#8f8a80;font:16px/1.6 "Gothic A1","Apple SD Gothic Neo","Malgun Gothic",sans-serif;text-align:center}#ld[hidden]{display:none}</style>
+</head>
+<body>
+<div id="ld" hidden>불러오는 중</div>
+<script>
+(async()=>{
+const n=document.getElementById('ld'),w=setTimeout(()=>{n.hidden=false},600);
+try{
+const r=await fetch('game.bin?v=1f1f3dee');if(!r.ok)throw r.status;
+const u=new Uint32Array(await r.arrayBuffer()),z=u.length;
+let a=u[0]^2653013431,b=u[1]^1300492394,c=u[2]^3246084841,d=u[3]^799411508;
+for(let i=5;i<z;i++){const t=a+b+d|0;d=d+1|0;a=b^b>>>9;b=c+(c<<3)|0;c=(c<<21|c>>>11)+t|0;u[i]^=t}
+const p=(await new Response(new Blob([new Uint8Array(u.buffer,20,u[4])]).stream().pipeThrough(new DecompressionStream('gzip'))).text()).split('\0');
+clearTimeout(w);
+const e=document.createElement('style');e.textContent=p[0];document.head.appendChild(e);
+document.body.innerHTML=p[1];
+new Function(p[2])();
+}catch(e){clearTimeout(w);n.textContent='게임을 불러오지 못했습니다. 화면을 누르면 다시 불러옵니다.';n.hidden=false;if(!n.isConnected)document.body.appendChild(n);n.onclick=()=>location.reload()}
+})();
+</script>
+</body>
+</html>
